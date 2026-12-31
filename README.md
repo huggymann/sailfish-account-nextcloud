@@ -49,8 +49,11 @@ photos and videos** once to add them. Files that are already in the upload folde
 
 ### Updates with Harpoon
 
-[Harpoon](https://github.com/JuhaniLehtimaeki/Harpoon) installs apps from GitHub releases. Add
-`https://github.com/huggymann/sailfish-account-nextcloud` to it to get new versions of these packages.
+[Harpoon](https://github.com/JuhaniLehtimaeki/Harpoon) installs apps from GitHub releases. Scan this
+code with it, or add `https://github.com/huggymann/sailfish-account-nextcloud`, to get new versions of
+these packages.
+
+![Add to Harpoon](add-to-harpoon.png)
 
 Harpoon cannot do the first installation: it does not let a repository replace packages that came
 from someone else, here Jolla. Do the steps above once, then it can update them.
