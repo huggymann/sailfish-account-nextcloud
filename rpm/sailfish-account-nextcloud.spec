@@ -178,6 +178,7 @@ fi
 %{_datadir}/accounts/ui/nextcloud-settings.qml
 %{_datadir}/accounts/ui/nextcloud-update.qml
 %{_datadir}/translations/settings-accounts-nextcloud_eng_en.qm
+%{_datadir}/translations/settings-accounts-nextcloud-de.qm
 %{_libdir}/qt5/qml/com/jolla/settings/accounts/nextcloud
 %{_datadir}/themes/sailfish-default/silica/*/icons/graphic-service-nextcloud.png
 %{_datadir}/themes/sailfish-default/silica/*/icons/graphic-m-service-nextcloud.png

@@ -13,11 +13,16 @@ import com.jolla.settings.accounts.nextcloud 1.0
 OnlineSyncAccountSettingsAgent {
     id: root
 
-    Component.onCompleted: cameraUploadSettings.attachTo(initialPage)
+    property CameraUploadService cameraUpload: CameraUploadService {}
+
+    Component.onCompleted: {
+        cameraUpload.describeSwitches(initialPage)
+        cameraUploadSettings.attachTo(initialPage)
+    }
 
     services: [
         accountManager.service("nextcloud-backup"),
-        accountManager.service("nextcloud-cameraupload"),
+        cameraUpload,
         accountManager.service("nextcloud-carddav"),
         accountManager.service("nextcloud-caldav"),
         accountManager.service("nextcloud-images"),
@@ -26,7 +31,7 @@ OnlineSyncAccountSettingsAgent {
     ]
 
     sharedScheduleServices: [
-        accountManager.service("nextcloud-cameraupload"),
+        cameraUpload,
         accountManager.service("nextcloud-carddav"),
         accountManager.service("nextcloud-caldav"),
         accountManager.service("nextcloud-images"),

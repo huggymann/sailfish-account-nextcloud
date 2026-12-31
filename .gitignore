@@ -9,6 +9,7 @@
 *.prl
 *.qm
 *.ts
+!/settings/accounts-plugin/translations/*.ts
 *.moc
 moc_*
 Makefile

@@ -4,4 +4,5 @@
 
 module com.jolla.settings.accounts.nextcloud
 plugin nextcloudaccountsettingsplugin
+CameraUploadService 1.0 CameraUploadService.qml
 CameraUploadSettings 1.0 CameraUploadSettings.qml

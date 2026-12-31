@@ -13,8 +13,10 @@ CONFIG += plugin
 
 TS_FILE = $$OUT_PWD/settings-accounts-nextcloud.ts
 EE_QM = $$OUT_PWD/settings-accounts-nextcloud_eng_en.qm
+DE_TS = $$PWD/translations/settings-accounts-nextcloud-de.ts
+DE_QM = $$OUT_PWD/settings-accounts-nextcloud-de.qm
 
-ts.commands += lupdate $$PWD/CameraUploadSettings.qml -ts $$TS_FILE
+ts.commands += lupdate $$PWD/CameraUploadService.qml $$PWD/CameraUploadSettings.qml -ts $$TS_FILE
 ts.CONFIG += no_check_exist no_link
 ts.output = $$TS_FILE
 ts.input = .
@@ -29,15 +31,21 @@ engineering_english.depends = ts
 engineering_english.input = $$TS_FILE
 engineering_english.output = $$EE_QM
 
+german.commands += lrelease -idbased $$DE_TS -qm $$DE_QM
+german.CONFIG += no_check_exist no_link
+german.input = $$DE_TS
+german.output = $$DE_QM
+
 qm_install.path = /usr/share/translations
-qm_install.files = $$EE_QM
+qm_install.files = $$EE_QM $$DE_QM
 qm_install.CONFIG += no_check_exist
 
-QMAKE_EXTRA_TARGETS += ts engineering_english
+QMAKE_EXTRA_TARGETS += ts engineering_english german
 
-PRE_TARGETDEPS += ts engineering_english
+PRE_TARGETDEPS += ts engineering_english german
 
 import.files = \
+    CameraUploadService.qml \
     CameraUploadSettings.qml \
     qmldir
 
@@ -46,6 +54,6 @@ target.path = $$TARGETPATH
 
 SOURCES += plugin.cpp
 
-OTHER_FILES += $$import.files
+OTHER_FILES += $$import.files $$DE_TS
 
 INSTALLS += target import ts_install qm_install
