@@ -44,7 +44,7 @@ void WebDavSyncer::startSync(int accountId)
     connect(m_auth, &AccountAuthenticator::signInError,
             this, &WebDavSyncer::signInError);
     qCDebug(lcNextcloud) << Q_FUNC_INFO << "starting" << m_serviceName << "sync with account" << m_accountId;
-    m_auth->signIn(accountId, m_serviceName);
+    m_auth->signIn(accountId, signInServiceName());
 }
 
 void WebDavSyncer::signInError(int accountId, const QString &serviceName, const QString &errorString)
@@ -86,7 +86,7 @@ void WebDavSyncer::finishWithHttpError(const QString &errorMessage, int httpCode
 {
     m_syncError = true;
     if (httpCode == HTTP_UNAUTHORIZED_ACCESS) {
-        m_auth->setCredentialsNeedUpdate(m_accountId, m_serviceName);
+        m_auth->setCredentialsNeedUpdate(m_accountId, signInServiceName());
     }
     finishWithError(QString("%1 (http status=%2)").arg(errorMessage).arg(httpCode));
 }

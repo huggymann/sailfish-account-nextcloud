@@ -46,6 +46,8 @@ protected Q_SLOTS:
 
 protected:
     virtual void beginSync() = 0;
+    // The account service whose server address and credentials are used to sign in.
+    virtual QString signInServiceName() const { return m_serviceName; }
     virtual void cleanUp() {}
     void finishWithHttpError(const QString &errorMessage, int httpCode);
     void finishWithError(const QString &errorMessage);
